@@ -1,0 +1,14 @@
+<form class="container mt-4 p-4 border rounded shadow-sm bg-white" style="max-width: 700px; margin-left: 0;">
+    <h1 class="mb-4">Add Category</h1>
+    <form #form="ngForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+        <label for="categoryName" class="form-label">Category Name:</label>
+        <input id="categoryName" name="categoryName" type="text" class="form-control" [(ngModel)]="model.name" />
+    </div>
+    <div class="mb-3">
+        <label for="categoryUrl" class="form-label">Category URL Handle:</label>
+        <input id="categoryUrl" name="categoryUrl" type="text" class="form-control" [(ngModel)]="model.UrlHandle" />
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Save</button>
+</form>
+</form>
