@@ -1,8 +1,8 @@
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">Code Pulse</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -11,27 +11,59 @@
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="#">Home</a>
         </li>
+
+        <ng-container>
+
+          @if(user != undefined && user?.roles?.includes('Writter')) {
         
-        <!-- Dropdown item replacing Features -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Admin
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" [routerLink]="['/admin/categories']">categories</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" [routerLink]="['/admin/blogposts']">BlogPosts</a></li>
-            <!-- <li><a class="dropdown-item" href="#">Feature 3</a></li>  -->
-          </ul>
-        </li>
-        
-        
+
+          <!-- Dropdown item replacing Features -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Admin
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" [routerLink]="['/admin/categories']">categories</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" [routerLink]="['/admin/blogposts']">BlogPosts</a></li>
+              <!-- <li><a class="dropdown-item" href="#">Feature 3</a></li>  -->
+            </ul>
+          </li>
+        }
+        </ng-container>
+
+
       </ul>
 
       <div class="d-flex ms-auto">
-        <a [routerLink]="['/login']" class="btn btn-primary">Login</a>
+
+
+        <ng-container>
+          @if (user == undefined)
+          {
+          <!-- show login button  -->
+          <a [routerLink]="['/login']" class="btn btn-primary">Login</a>
+          }
+          @else {
+          <div class="d-flex align-items-center">
+            <span>{{user.email}}</span>
+            <button class="btn btn-primary ms-3" (click)="onLogout()">Logout</button>
+          </div>
+          }
+
+        </ng-container>
+
+        <!-- <ng-template #showLogout>
+  <div class="d-flex align-items-center">
+    <span>{{user?.email}}</span>
+    <button class="btn btn-primary ms-3" (click)="onLogout">Logout</button>
+  </div>
+</ng-template> -->
+
       </div>
-    
+
     </div>
   </div>
 </nav>

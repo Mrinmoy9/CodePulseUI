@@ -12,6 +12,7 @@ import { EditBlogpostComponent } from './features/blog-post/edit-blogpost/edit-b
 import { HomeComponent } from './features/public/home/home.component';
 import { BlogDetailsComponent } from './features/public/blog-details/blog-details.component';
 import { LoginComponent } from './features/auth/login/login.component';
+import { authGuard } from './features/auth/guard/auth.guard';
 
 
 
@@ -19,17 +20,24 @@ export const routes: Routes = [
   // Route for the admin/categories path
   { path: 'login', component: LoginComponent },
 
-  { path: 'admin/categories', component: CategoryListComponent },
+  { path: 'admin/categories', component: CategoryListComponent 
+     ,canActivate: [authGuard]
+  },
 
   // Redirect empty path to a specific route (update as needed)
   { path: '', component: HomeComponent, pathMatch: 'full' },
   { path: 'blog/:url', component: BlogDetailsComponent },
-  {  path: 'admin/categories/add', component: AddCategoryComponent },
-  { path: 'admin/categories/:id', component: EditCategoryComponent },
+  {  path: 'admin/categories/add', component: AddCategoryComponent  , 
+    canActivate: [authGuard]},
+  { path: 'admin/categories/:id', component: EditCategoryComponent , 
+    canActivate: [authGuard] },
 
-  {path: 'admin/blogposts', component: BlogpostListComponent },
-  {path: 'admin/blogposts/add', component: AddBlogpostComponent },
-  {path: 'admin/blogposts/:id', component: EditBlogpostComponent },
+  {path: 'admin/blogposts', component: BlogpostListComponent  , 
+    canActivate: [authGuard]},
+  {path: 'admin/blogposts/add', component: AddBlogpostComponent  , 
+    canActivate: [authGuard]},
+  {path: 'admin/blogposts/:id', component: EditBlogpostComponent  , 
+    canActivate: [authGuard]},
 
  
   
