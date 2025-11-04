@@ -1,19 +1,36 @@
 <div class="container">
 <h1 class="mt-2">Category List</h1>
 
-<div class="flex justify-content-end mt-3">
-  <a [routerLink]="['/admin/categories/add']" class="btn btn-primary">Add Category</a>
+<div class="d-flex justify-content-between mt-3">
+  <div class="d-flex">
+    <input type="text" class="form-control" #queryText placeholder="Search Categories">
+    <button type="button" class="btn btn-warning ms-3" (click)="onSearch(queryText.value)">Search</button>
+  </div>
+
+  <a [routerLink]="['/admin/categories/add']" class="btn btn-primary ">Add Category</a>
 
 </div>
-
-
 
 <ng-container @if(categories$ | async ) >
   <table class="table table-bordered mt-3">
     <thead>
       <tr>
         <th>ID</th>
-        <th>Name</th>
+        <th>Name
+
+          <span>
+            <span>
+              <button type="button" class="btn btn-light" (click)="sort('name','asc')">
+                <i class="bi bi-arrow-up"></i>
+              </button>
+            </span>
+            <span>
+               <button type="button" class="btn btn-light" (click)="sort('name','desc')">
+                <i class="bi bi-arrow-down"></i>
+              </button>
+            </span>
+          </span>
+        </th>
         <th>Url Handle</th>
         <th></th>
       </tr>
@@ -37,6 +54,18 @@
       }
     </tbody>
   </table>
+  <nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" (click)="getPreviousPage()" >Previous</a></li>
+
+    @for (item of list; track item) {
+    <li class="page-item"><a class="page-link" (click)="getPage($index + 1)">{{$index + 1}}</a></li>
+  }
+    
+
+    <li class="page-item"><a class="page-link" (click)="getNextPage()" >Next</a></li>
+  </ul>
+</nav>
 </ng-container>
 
 </div>

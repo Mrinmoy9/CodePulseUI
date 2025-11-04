@@ -5,6 +5,7 @@ import { Category } from '../models/category.model';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
 import { FormsModule } from '@angular/forms';
+import { query } from 'express';
 
 
 @Component({
@@ -18,6 +19,10 @@ export class CategoryListComponent implements OnInit {
 
   //categories : Category[] = [];
   categories$?: Observable<Category[]>;
+  totalCount?: number;  
+  list : number[] =[];
+  pageNumber: number=1;
+  pageSize: number=5;
 
   constructor(private categoryService: CategoryService) {
 
@@ -31,8 +36,56 @@ export class CategoryListComponent implements OnInit {
   //   })
   // }
  ngOnInit(): void {
-    this.categories$= this.categoryService.getAllCategories()
+
+  this.categoryService.getCategoryCount().subscribe({
+    next: (value) => {
+      this.totalCount= value;
+      this.list = new Array(Math.ceil(this.totalCount / this.pageSize));
+
+        this.categories$= this.categoryService.getAllCategories(
+          undefined, undefined, undefined, this.pageNumber, this.pageSize );
+    }
+  })
+  
  }
+
+ onSearch(query: string): void {
+  this.categories$= this.categoryService.getAllCategories(query);
+    
+  }
+
+  sort(sortBy : string, sortDirection : string)
+  {
+   this.categories$= this.categoryService.getAllCategories(undefined, sortBy, sortDirection); 
+  }
+
+  getPage(pageNumber: number)
+  {
+     this.categories$= this.categoryService.getAllCategories(
+          undefined, undefined, undefined, pageNumber, this.pageSize );
+
+  }
+  getPreviousPage()
+  {
+    if(this.pageNumber > 1)
+    {
+      this.pageNumber--;
+      this.categories$= this.categoryService.getAllCategories(
+        undefined, undefined, undefined, this.pageNumber, this.pageSize );
+    }
+  }
+
+  getNextPage()
+  {
+    if(this.pageNumber < this.list.length)
+    {
+      this.pageNumber++;
+      this.categories$= this.categoryService.getAllCategories(
+        undefined, undefined, undefined, this.pageNumber, this.pageSize );
+    }
+  }
+
+
 
 
 }
